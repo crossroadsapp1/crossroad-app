@@ -1,0 +1,171 @@
+{
+  "about": "Answer key for Crossroads' 'what would flip this?' feature. Every candidate fix must return these results for the default weights. A flip value is the change to one criterion's weight, as a percentage of its current weight, at which a different option starts to win. null means no change between -99% and +300% changes the winner.",
+  "tolerance": "Flip percentages must match within 0.01 percentage points, because the original method searches in steps of 0.01%.",
+  "decisions": [
+    {
+      "id": "job-offer",
+      "title": "Job offer: Abuja vs Lagos",
+      "criteria": [
+        {
+          "id": "salary",
+          "label": "Salary",
+          "weight": 5
+        },
+        {
+          "id": "family",
+          "label": "Family nearby",
+          "weight": 4
+        },
+        {
+          "id": "growth",
+          "label": "Career growth",
+          "weight": 3
+        },
+        {
+          "id": "cost",
+          "label": "Cost of living",
+          "weight": 2
+        }
+      ],
+      "options": [
+        {
+          "id": "abuja",
+          "name": "Move to Abuja",
+          "scores": {
+            "salary": 8,
+            "family": 3,
+            "growth": 9,
+            "cost": 5
+          }
+        },
+        {
+          "id": "lagos",
+          "name": "Stay in Lagos",
+          "scores": {
+            "salary": 5,
+            "family": 9,
+            "growth": 6,
+            "cost": 7
+          }
+        }
+      ],
+      "expected": {
+        "winner": "lagos",
+        "scores": {
+          "abuja": 6.36,
+          "lagos": 6.64
+        },
+        "flips": [
+          {
+            "criterion": "salary",
+            "pct": 26.67,
+            "newWinner": "abuja"
+          },
+          {
+            "criterion": "family",
+            "pct": -16.67,
+            "newWinner": "abuja"
+          },
+          {
+            "criterion": "growth",
+            "pct": 44.44,
+            "newWinner": "abuja"
+          },
+          {
+            "criterion": "cost",
+            "pct": null,
+            "newWinner": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "laptop",
+      "title": "Laptop: Model A vs B vs C",
+      "criteria": [
+        {
+          "id": "performance",
+          "label": "Performance",
+          "weight": 5
+        },
+        {
+          "id": "battery",
+          "label": "Battery life",
+          "weight": 4
+        },
+        {
+          "id": "price",
+          "label": "Value for money",
+          "weight": 3
+        },
+        {
+          "id": "build",
+          "label": "Build quality",
+          "weight": 2
+        }
+      ],
+      "options": [
+        {
+          "id": "model-a",
+          "name": "Model A",
+          "scores": {
+            "performance": 7,
+            "battery": 6,
+            "price": 7,
+            "build": 6
+          }
+        },
+        {
+          "id": "model-b",
+          "name": "Model B",
+          "scores": {
+            "performance": 6,
+            "battery": 8,
+            "price": 6,
+            "build": 6
+          }
+        },
+        {
+          "id": "model-c",
+          "name": "Model C",
+          "scores": {
+            "performance": 8,
+            "battery": null,
+            "price": 5,
+            "build": 7
+          }
+        }
+      ],
+      "expected": {
+        "winner": "model-c",
+        "scores": {
+          "model-a": 6.57,
+          "model-b": 6.57,
+          "model-c": 6.9
+        },
+        "flips": [
+          {
+            "criterion": "performance",
+            "pct": -36.26,
+            "newWinner": "model-b"
+          },
+          {
+            "criterion": "battery",
+            "pct": 104.55,
+            "newWinner": "model-b"
+          },
+          {
+            "criterion": "price",
+            "pct": 57.92,
+            "newWinner": "model-a"
+          },
+          {
+            "criterion": "build",
+            "pct": null,
+            "newWinner": null
+          }
+        ]
+      }
+    }
+  ]
+}
